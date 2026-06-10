@@ -18,3 +18,9 @@ node_modules/
 **/*/yarn.lock
 
 /target
+
+# Service .env files (live API keys, etc.)
+**/.env
+
+# Frontend build output
+frontend/build/

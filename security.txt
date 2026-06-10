@@ -1,0 +1,42 @@
+Contact: security@psol-privacy-token.com
+Contact: https://github.com/your-username/psol-privacy-token/security/advisories/new
+Expires: 2025-12-31T23:59:59.000Z
+Encryption: https://keys.openpgp.org/search?q=security@psol-privacy-token.com
+Preferred-Languages: en
+Canonical: https://psol-privacy-token.com/.well-known/security.txt
+Policy: https://github.com/your-username/psol-privacy-token/blob/main/SECURITY.md
+Hiring: https://psol-privacy-token.com/careers
+Acknowledgments: https://psol-privacy-token.com/security/hall-of-fame
+
+# Security Contact Information for pSOL Privacy Token
+
+# Program Information
+# Program ID: [Your-Program-ID-Here]
+# Network: Solana Devnet/Mainnet
+# Framework: Anchor 0.29.0
+
+# Vulnerability Reporting
+# Please report security vulnerabilities responsibly
+# Critical issues: Immediate private disclosure required
+# Non-critical: Can be reported via GitHub Security Advisories
+
+# Bug Bounty Program
+# Critical: $1,000 - $5,000
+# High: $500 - $1,000  
+# Medium: $100 - $500
+# Low: $50 - $100
+
+# Response Timeline
+# Acknowledgment: 24 hours
+# Initial assessment: 72 hours
+# Resolution target: 30 days (critical)
+
+# Out of Scope
+# - Frontend vulnerabilities
+# - Social engineering
+# - Physical attacks
+# - DoS on public endpoints
+# - Third-party dependency issues
+
+# Emergency Contact
+# For active exploits or critical vulnerabilities requiring immediate attention

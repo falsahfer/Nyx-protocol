@@ -1,0 +1,23 @@
+[package]
+name = "psol-privacy-token-tests"
+version = "0.1.0"
+edition = "2021"
+
+# Integration tests for `psol-privacy-token` live here (separate package) so `anchor build`
+# does not merge Solana 1.x test-only crates with the on-chain 2.x + `subtle` 2.6 graph.
+
+[dependencies]
+psol-privacy-token = { path = ".." }
+anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
+# Solana 2.3.x aligns with Anchor 0.32 + spl-token-2022 / zk-sdk; 1.18 test crates pull a conflicting `solana-instruction` graph.
+solana-program-pack = "2.2"
+solana-program-test = "2.3"
+solana-sdk = "2.3"
+spl-token = "8.0.0"
+spl-associated-token-account = "7.0.0"
+tokio = { version = "1.0", features = ["full"] }
+subtle = "2.6.1"
+bytemuck = "1"
+
+[profile.dev]
+overflow-checks = true

@@ -1,0 +1,39 @@
+{
+  "name": "psol-helius-integration",
+  "version": "1.0.0",
+  "description": "Helius integration for pSOL privacy token protocol",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "pool-server": "node pool-server.js",
+    "dev": "nodemon server.js",
+    "dev-pool": "nodemon pool-server.js",
+    "test": "node test-relayer.js",
+    "test:jest": "jest",
+    "generate-keypair": "node generate-relayer-keypair.js",
+    "generate-multi-relayers": "node generate-multiple-relayers.js",
+    "setup-multi": "chmod +x setup-multi-relayers.sh && ./setup-multi-relayers.sh",
+    "check-balance": "node -e \"const r = new (require('./src/HeliusRelayerService'))(); r.checkRelayerStatus().then(console.log)\"",
+    "check-pool": "node -e \"const r = new (require('./src/RelayerPoolManager'))(); r.getPoolStats().then(console.log)\"",
+    "health-check": "curl -s http://localhost:3001/health | jq",
+    "pool-stats": "curl -s http://localhost:3001/api/pool/stats | jq"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.87.6",
+    "@solana/spl-token": "^0.3.9",
+    "@coral-xyz/anchor": "^0.32.1",
+    "helius-sdk": "^1.0.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "rate-limiter-flexible": "^3.0.8",
+    "bs58": "^1.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "@types/node": "^20.10.0"
+  }
+}

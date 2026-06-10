@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables */
+:root {
+  --nyx-purple: #7c3aed;
+  --nyx-deep-purple: #6b21a8;
+  --nyx-black: #0a0a0f;
+  --nyx-dark: #0d0d1a;
+  --nyx-silver: #e2e8f0;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0d0d1a 100%);
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom Components */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-purple-700 to-violet-900 hover:from-purple-800 hover:to-violet-950 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-800 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 border border-gray-700 hover:border-purple-500;
+  }
+
+  .btn-success {
+    @apply bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 shadow-lg;
+  }
+
+  .btn-warning {
+    @apply bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105;
+  }
+
+  .card {
+    @apply bg-gray-950/60 backdrop-blur-sm border border-purple-900/30 rounded-2xl p-6 shadow-xl;
+  }
+
+  .card-hover {
+    @apply card hover:bg-gray-900/70 hover:border-purple-700/50 transition-all duration-200 cursor-pointer transform hover:scale-[1.02];
+  }
+
+  .input-field {
+    @apply bg-gray-900/60 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-200;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-400 to-violet-300 bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    @apply border-2 border-transparent bg-gradient-to-r from-purple-700 to-violet-900 bg-clip-border;
+  }
+
+  .glass-effect {
+    @apply bg-black/30 backdrop-blur-md border border-purple-900/30;
+  }
+
+  .status-healthy {
+    @apply text-green-400 bg-green-400/10 border border-green-400/20 rounded-full px-3 py-1 text-sm font-medium;
+  }
+
+  .status-unhealthy {
+    @apply text-red-400 bg-red-400/10 border border-red-400/20 rounded-full px-3 py-1 text-sm font-medium;
+  }
+
+  .status-warning {
+    @apply text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 rounded-full px-3 py-1 text-sm font-medium;
+  }
+
+  .nyx-glow {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+  }
+
+  .nyx-glow-strong {
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
+  }
+}
+
+/* Wallet Adapter Overrides */
+.wallet-adapter-button {
+  @apply !bg-gradient-to-r !from-purple-700 !to-violet-900 hover:!from-purple-800 hover:!to-violet-950 !rounded-xl !font-semibold !transition-all !duration-200;
+}
+
+.wallet-adapter-button-trigger {
+  @apply !bg-gradient-to-r !from-purple-700 !to-violet-900 hover:!from-purple-800 hover:!to-violet-950 !rounded-xl !font-semibold !transition-all !duration-200;
+}
+
+.wallet-adapter-modal-wrapper {
+  @apply !backdrop-blur-sm;
+}
+
+.wallet-adapter-modal {
+  @apply !bg-gray-950 !border !border-purple-900/40 !rounded-2xl;
+}
+
+.wallet-adapter-modal-title {
+  @apply !text-white;
+}
+
+.wallet-adapter-modal-list {
+  @apply !bg-gray-900;
+}
+
+.wallet-adapter-modal-list-more {
+  @apply !bg-gray-800;
+}
+
+.wallet-adapter-modal-list li button {
+  @apply !bg-gray-900 hover:!bg-gray-800 !border !border-gray-700 hover:!border-purple-500 !rounded-xl !transition-all !duration-200;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d1b69;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4c1d95;
+}
+
+/* Loading Animations */
+.loading-spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500;
+}
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% {
+    color: rgba(0,0,0,0);
+    text-shadow:
+      .25em 0 0 rgba(0,0,0,0),
+      .5em 0 0 rgba(0,0,0,0);
+  }
+  40% {
+    color: white;
+    text-shadow:
+      .25em 0 0 rgba(0,0,0,0),
+      .5em 0 0 rgba(0,0,0,0);
+  }
+  60% {
+    text-shadow:
+      .25em 0 0 white,
+      .5em 0 0 rgba(0,0,0,0);
+  }
+  80%, 100% {
+    text-shadow:
+      .25em 0 0 white,
+      .5em 0 0 white;
+  }
+}
+
+/* Nyx animations */
+@keyframes nyx-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.6);
+  }
+}
+
+.nyx-pulse {
+  animation: nyx-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes nyx-star {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.nyx-star {
+  animation: nyx-star 3s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card {
+    @apply p-4;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-success,
+  .btn-warning,
+  .btn-danger {
+    @apply py-2 px-4 text-sm;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .card {
+    @apply bg-white border-gray-300;
+  }
+}

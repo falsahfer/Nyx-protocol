@@ -1,0 +1,35 @@
+{
+  "name": "psol-jito-integration",
+  "version": "1.0.0",
+  "description": "Jito MEV protection integration for pSOL privacy protocol",
+  "main": "jito-server.js",
+  "scripts": {
+    "start": "node jito-server.js",
+    "dev": "nodemon jito-server.js",
+    "test": "node test-jito.js",
+    "generate-jito-keypair": "node generate-jito-keypair.js",
+    "check-jito-balance": "node -e \"const j = new (require('./src/JitoRelayerService'))(); j.checkRelayerStatus().then(console.log)\"",
+    "jito-stats": "curl -s http://localhost:3003/api/jito/stats | jq",
+    "setup-complete": "node setup-jito-complete.js"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.87.6",
+    "@solana/spl-token": "^0.3.9",
+    "@coral-xyz/anchor": "^0.32.1",
+    "jito-ts": "^3.0.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "rate-limiter-flexible": "^3.0.8",
+    "bs58": "^1.0.0",
+    "decimal.js": "^10.4.3",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "@types/node": "^20.10.0"
+  }
+}

@@ -1,0 +1,53 @@
+# Build Anchor program on push. Download .so and IDL from Actions → Artifacts.
+name: Build Anchor Program
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # Run from repo root. If your program is in a subfolder, set working-directory to that path (e.g. output/home/verdiii6464/projectS).
+        working-directory: .
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
+
+      - name: Install Solana
+        run: |
+          sh -c "$(curl -sSfL https://release.solana.com/v1.18.22/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+
+      - name: Install Anchor
+        run: cargo install --git https://github.com/coral-xyz/anchor anchor-cli --locked
+
+      - name: Build with Anchor
+        run: anchor build
+        env:
+          PATH: ${{ env.PATH }}:$HOME/.cargo/bin
+
+      - name: Upload program and IDL
+        uses: actions/upload-artifact@v4
+        with:
+          name: program-and-idl
+          path: |
+            target/deploy/*.so
+            target/idl/*.json

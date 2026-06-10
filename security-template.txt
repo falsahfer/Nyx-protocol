@@ -1,0 +1,19 @@
+# security.txt Template - Fill in YOUR information
+
+Contact: [YOUR-EMAIL]@[YOUR-DOMAIN].com
+Contact: https://github.com/[YOUR-GITHUB-USERNAME]/psol-privacy-token/security/advisories/new
+Expires: [YYYY-MM-DD]T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://[YOUR-DOMAIN].com/.well-known/security.txt
+Policy: https://github.com/[YOUR-GITHUB-USERNAME]/psol-privacy-token/blob/main/SECURITY.md
+
+# Optional fields (add if you have them):
+# Encryption: https://keys.openpgp.org/search?q=[YOUR-EMAIL]@[YOUR-DOMAIN].com
+# Acknowledgments: https://[YOUR-DOMAIN].com/security/researchers
+# Hiring: https://[YOUR-DOMAIN].com/careers
+
+# Program-specific information (as comments)
+# Program ID: [YOUR-PROGRAM-ID]
+# Network: Solana Devnet
+# Framework: Anchor 0.29.0
+# Bug Bounty: Available for critical vulnerabilities
