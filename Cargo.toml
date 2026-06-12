@@ -28,7 +28,7 @@ idl-build = [
 default = []
 
 [dependencies]
-anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
+anchor-lang = { version = "1.0.2", features = ["init-if-needed"] }
 # `spl-token-2022` mint init in `#[account(init, mint::...)]` emits CPI helpers for optional extensions
 # (`group_pointer_initialize`, `metadata_pointer_initialize`, …); those live in `token_2022_extensions`.
 anchor-spl = { version = "0.32.1", default-features = false, features = ["token", "associated_token", "token_2022", "token_2022_extensions"] }
