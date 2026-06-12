@@ -349,7 +349,7 @@ impl UserVaultMetadata {
             color_code: self.color_code.clone(),
             icon_id: self.icon_id.clone(),
             privacy_level: self.privacy_level,
-            tag_count: self.tags.len(),
+            tag_count: self.tags.len() as u64,
             created_at: self.created_at,
             updated_at: self.updated_at,
         }
@@ -366,7 +366,7 @@ pub struct UserVaultMetadataSummary {
     pub color_code: String,
     pub icon_id: String,
     pub privacy_level: u8,
-    pub tag_count: usize,
+    pub tag_count: u64,
     pub created_at: i64,
     pub updated_at: i64,
 }
