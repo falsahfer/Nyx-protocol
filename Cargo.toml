@@ -38,7 +38,7 @@ spl-token-2022 = "8"
 # `PodElGamalPubkey` for the optional auditor argument on `initialize_mint`
 # (Token-2022 CT extension). Brought in indirectly through `anchor-spl`'s
 # `token_2022_extensions` feature, but we use the type directly in the handler.
-solana-zk-sdk = "2.3"
+solana-zk-sdk = "5.0"
 
 # Solana BPF uses `cfg(target_os = "solana")` inside macros; teach `check-cfg` so Rust 1.80+ does not warn.
 [lints.rust]
