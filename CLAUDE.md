@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What we're building
 
-**pSOL Privacy Token** — a Solana program that gives users two privacy primitives, with a hidden-DeFi stack on top:
+**Nyx Protocol** (named after the Greek primordial goddess of the night) — a Solana program that issues **pSOL** (privacy-wrapped SOL) and gives users two privacy primitives, with a hidden-DeFi stack on top:
 
 1. **Privacy-wrapped SOL** — deposit SOL, get pSOL minus a 0.5% protocol fee. pSOL is a Token-2022 mint with the `ConfidentialTransfer` extension enabled so on-chain balances and transfer amounts are encrypted.
 2. **Per-user privacy vaults** — each user has a vault PDA per supported token (`["user_vault", user, token_mint]`). Vaults are yield-bearing positions; balances stay private via Token-2022 confidential transfers (not via Merkle commitments / nullifiers).
@@ -12,7 +12,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **This is NOT a mixer.** It's a privacy-wrapper plus yield-bearing per-user vaults and a hidden DeFi stack. Don't reintroduce Merkle commitments, nullifiers, `note_secret` flows, or Tornado-style anonymity-set framing. Privacy comes from Token-2022 confidential transfers (encrypted amounts) plus a built-in relayer (gas-payer indirection at the network level) — see `instructions/relayer.rs` and `instructions/relayer_fee_protection.rs`.
 
+**Naming:** "Nyx" is the protocol/brand. "pSOL" is the token ticker. In-code identifiers (`psol_privacy_token` crate, `psol_mint` PDA seeds, `PrivacyVaultState`, etc.) are all token-layer — not worth renaming. Protocol-layer naming (docs, marketing, repo name) uses Nyx.
+
 Program ID: `HBBPLdesXq8L9NmMpHSxd2jypTy4cL9VYBAiyXAN2ik4` (devnet + localnet).
+Repository: https://github.com/falsahfer/Nyx-protocol.
 
 ## Where we are right now
 
