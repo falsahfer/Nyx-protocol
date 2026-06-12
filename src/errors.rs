@@ -241,4 +241,8 @@ pub enum ErrorCode {
     InvalidAuthorityChange,
     #[msg("Authority change request timed out")]
     AuthorityChangeTimeout,
+    #[msg("Invalid fee recipient")]
+    InvalidFeeRecipient,
+    #[msg("Emergency mode is active — user operations halted")]
+    EmergencyModeActive,
 }
