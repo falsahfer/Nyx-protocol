@@ -34,7 +34,7 @@ anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
 anchor-spl = { version = "0.32.1", default-features = false, features = ["token", "associated_token", "token_2022", "token_2022_extensions"] }
 # Direct dep for confidential-transfer extension instructions referenced from handlers
 # (anchor-spl re-exports the program type via `token_2022`, but not the deep extension paths).
-spl-token-2022 = "8"
+spl-token-2022 = "11"
 # `PodElGamalPubkey` for the optional auditor argument on `initialize_mint`
 # (Token-2022 CT extension). Brought in indirectly through `anchor-spl`'s
 # `token_2022_extensions` feature, but we use the type directly in the handler.
